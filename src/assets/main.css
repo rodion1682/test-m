@@ -1,0 +1,73 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter/wght-italic.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-[#08111A] text-[14px] font-bold leading-[1.5] text-primary;
+  }
+
+  section {
+    /* @apply my-[60px] md:my-[120px]; */
+  }
+
+  .svg-icon {
+    @apply text-[#F0A010] hover:text-[#F06104] group-hover:text-[#F06104];
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    @apply appearance-none;
+    @apply m-0;
+  }
+
+  /* SCROLLBAR STYLES START */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.accent') #141319;
+  }
+
+  *::-webkit-scrollbar {
+    @apply h-2 w-2;
+  }
+
+  *::-webkit-scrollbar-track {
+    @apply rounded bg-border;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded border border-primary/10 bg-gradient-to-b from-accent to-primary transition-all duration-200 ease-in-out;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    @apply bg-gradient-to-b from-primary to-accent shadow-lg shadow-accent/30;
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    @apply bg-primary;
+  }
+
+  *::-webkit-scrollbar-corner {
+    @apply bg-border;
+  }
+  /* SCROLLBAR STYLES END */
+}
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+}

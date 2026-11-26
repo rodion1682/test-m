@@ -1,0 +1,9 @@
+/coverage/
+/dist/
+/dist-e2e/
+/dist-ssr/
+/storybook-static/
+/playwright-report/
+/test-results/
+/blob-report/
+mockServiceWorker.js
