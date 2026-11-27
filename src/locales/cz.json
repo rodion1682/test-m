@@ -338,6 +338,7 @@
   "toast_access_forbidden": "Přístup odepřen",
   "toast_server_error": "Chyba serveru. Zkuste to prosím později.",
   "toast_too_many_requests": "Příliš mnoho požadavků. Počkejte prosím chvíli.",
+  "checkout_terms_of_service": "Podmínky služby",
   "checkout_terms_checkbox_text": "Dokončením nákupu souhlasíte s {terms}, {refund} a {privacy}. Výslovně žádáte o okamžité dodání a aktivaci digitálního obsahu a/nebo online služeb a berete na vědomí, že po zahájení dodání může být právo na odstoupení od smlouvy nebo zrušení ztraceno v souladu s platným právem, včetně čl. 16 písm. m) směrnice 2011/83/EU.",
   "checkout_terms_checkbox_text_blik": "Dokončením nákupu souhlasíte s {terms}, {refund}, {privacy} a {regulations}. Výslovně žádáte o okamžité dodání a aktivaci digitálního obsahu a/nebo online služeb a berete na vědomí, že po zahájení dodání může být právo na odstoupení od smlouvy nebo zrušení ztraceno v souladu s platným právem, včetně čl. 16 písm. m) směrnice 2011/83/EU.",
   "contact_us_modal_title": "Kontaktujte nás",

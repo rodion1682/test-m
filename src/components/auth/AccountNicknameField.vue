@@ -29,7 +29,7 @@ const hintId = useId()
 }
 
 .nickname-field :deep(input) {
-  background: rgb(255 255 255 / 5%);
+  background: rgb(255 181 71 / 8%);
   color: var(--bh-muted);
 }
 

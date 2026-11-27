@@ -38,30 +38,32 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <form class="account-panel" @submit.prevent="handleSubmit">
-    <h2>{{ $t('Change email') }}</h2>
-    <div class="account-fields">
-      <BaseInput
-        :model-value="user.userEmail || ''"
-        variant="blockhaven"
-        type="email"
-        :label="$t('Current email')"
-        readonly
-      />
-      <BaseInput
-        v-model="email"
-        variant="blockhaven"
-        type="email"
-        autocomplete="email"
-        :label="$t('New email')"
-        :error="error"
-        required
-      />
+  <form class="account-form" @submit.prevent="handleSubmit">
+    <div class="account-panel">
+      <h2>{{ $t('Change email') }}</h2>
+      <div class="account-fields">
+        <BaseInput
+          :model-value="user.userEmail || ''"
+          variant="blockhaven"
+          type="email"
+          :label="$t('Current email')"
+          readonly
+        />
+        <BaseInput
+          v-model="email"
+          variant="blockhaven"
+          type="email"
+          autocomplete="email"
+          :label="$t('New email')"
+          :error="error"
+          required
+        />
+      </div>
     </div>
     <BaseButton
       type="submit"
       variant="blockhaven-accent"
-      class="mt-4"
+      class="account-form-submit"
       :disabled="pending || !user.user"
     >
       {{ pending ? $t('Changing...') : $t('Change') }}

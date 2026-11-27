@@ -58,8 +58,9 @@ function getImageUrl(path) {
                 <div class="unit-price">
                   <PriceFormatter
                     :price="item.price"
-                    currency-classes="size-3.5"
-                    text-classes="text-sm font-medium"
+                    class="gap-1"
+                    currency-classes="size-3"
+                    text-classes="text-[13px] font-normal"
                   />
                   {{ $t('blockhaven_cart_each') }}
                 </div>
@@ -95,6 +96,8 @@ function getImageUrl(path) {
   color: var(--bh-subtle);
   font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .items tbody tr + tr {
   border-top: 1px solid var(--bh-border);
@@ -145,6 +148,9 @@ function getImageUrl(path) {
   --bh-price-color: var(--bh-subtle);
   font-size: 13px;
   font-weight: 400;
+}
+.unit-price :deep(img) {
+  filter: grayscale(1);
 }
 .amount {
   font-size: 16px;

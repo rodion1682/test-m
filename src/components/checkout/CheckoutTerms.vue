@@ -1,8 +1,8 @@
 <script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import BaseCheckbox from '@/components/base/BaseCheckbox/BaseCheckbox.vue'
 import { useStaticPages } from '@/composables/useStaticPages'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   checked: Boolean,
@@ -11,6 +11,9 @@ const props = defineProps({
   topUp: Boolean,
 })
 defineEmits(['change', 'blur'])
+
+const blikRegulationsUrl =
+  'https://www.igoriacard.com/en/wp-content/uploads/sites/2/2024/11/Regulamin_Pojedynczej_Transakcji_BLIK_IgoriaCard_EN_20240614.pdf'
 
 const { t } = useI18n()
 const keypath = computed(() => {
@@ -28,32 +31,35 @@ const slotNames = computed(() =>
         terms: 'termsTitle',
         refund: 'refundTitle',
         privacy: 'privacyTitle',
-        regulations: 'regulationsTitle',
       }
     : {
         terms: 'terms',
         refund: 'refund',
         privacy: 'privacy',
-        regulations: 'regulations',
       },
 )
 const { termsPage, privacyPage, refundPage, getPageUrl } = useStaticPages()
 const terms = computed(() => ({
   to: termsPage.value ? getPageUrl(termsPage.value) : '/terms-and-conditions',
-  label: termsPage.value?.title || t('Terms and Conditions'),
+  label: props.topUp
+    ? termsPage.value?.title || t('Terms and Conditions')
+    : t('checkout_terms_of_service'),
 }))
 const privacy = computed(() => ({
   to: privacyPage.value ? getPageUrl(privacyPage.value) : '/privacy-policy',
-  label: privacyPage.value?.title || t('Privacy Policy'),
+  label: props.topUp
+    ? privacyPage.value?.title || t('Privacy Policy')
+    : t('footer_privacy_policy'),
 }))
 const refund = computed(() => ({
   to: refundPage.value ? getPageUrl(refundPage.value) : '/refund-policy',
-  label: refundPage.value?.title || t('Refund Policy'),
+  label: (props.topUp && refundPage.value?.title) || t('Refund Policy'),
 }))
 </script>
 
 <template>
   <BaseCheckbox
+    :class="{ 'product-consent': !topUp }"
     :model-value="checked"
     :error="error"
     variant="topup"
@@ -81,12 +87,8 @@ const refund = computed(() => ({
           >{{ privacy.label }}</RouterLink
         >
       </template>
-      <template #[slotNames.regulations]>
-        <a
-          href="https://www.igoriacard.com/terms/BLIK/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+      <template v-if="blik && !topUp" #regulations>
+        <a :href="blikRegulationsUrl" target="_blank" rel="noopener noreferrer">
           {{ $t('Regulations on Providing the BLIK Service') }}
         </a>
       </template>
@@ -105,6 +107,23 @@ const refund = computed(() => ({
   font-size: 13px;
   line-height: 1.6;
 }
+.product-consent :deep(.terms-copy) {
+  color: var(--bh-subtle);
+}
+.product-consent a:focus-visible {
+  outline: 2px solid var(--bh-accent);
+  outline-offset: 2px;
+}
+@media (forced-colors: none) {
+  .product-consent
+    :deep(
+      .checkbox-input:not(:checked):not([aria-invalid='true']) + .checkbox-glyph
+    ) {
+    border-color: var(--bh-subtle);
+    background: var(--bh-bg);
+  }
+}
+
 a {
   color: var(--bh-accent);
 }

@@ -337,6 +337,7 @@
   "toast_access_forbidden": "Access forbidden",
   "toast_server_error": "Server error. Please try again later.",
   "toast_too_many_requests": "Too many requests. Please wait a moment.",
+  "checkout_terms_of_service": "Terms of Service",
   "checkout_terms_checkbox_text": "By completing your purchase, you agree to the {terms}, {refund}, and {privacy}. You expressly request the immediate supply and activation of digital content and/or online services, and acknowledge that, once delivery has begun, withdrawal or cancellation rights may be lost in accordance with applicable law, including Article 16(m) of Directive 2011/83/EU.",
   "checkout_terms_checkbox_text_blik": "By completing your purchase, you agree to the {terms}, {refund}, {privacy} and {regulations}. You expressly request the immediate supply and activation of digital content and/or online services, and acknowledge that, once delivery has begun, withdrawal or cancellation rights may be lost in accordance with applicable law, including Article 16(m) of Directive 2011/83/EU.",
   "contact_us_modal_title": "Contact Us",

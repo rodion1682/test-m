@@ -1,9 +1,9 @@
-import { defineStore } from 'pinia'
 import axios from '@/plugins/axios'
-import { useCartStore } from '../commerce/cart'
-import { useOrderStore } from '../commerce/order'
+import { defineStore } from 'pinia'
 import { useTransactionStore } from '../account/transaction'
 import { useUserStore } from '../account/user'
+import { useCartStore } from '../commerce/cart'
+import { useOrderStore } from '../commerce/order'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({

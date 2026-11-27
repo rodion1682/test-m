@@ -114,6 +114,11 @@ export function useCheckoutOrder(cartItems, onComplete) {
     if (!paymentMethod.value) form.value.paymentMethod = 'balance'
   })
 
+  watch(isBlik, () => {
+    form.value.agreeToTerms = false
+    delete errors.value.agreeToTerms
+  })
+
   watch(
     () => user.user,
     profile => {

@@ -44,41 +44,45 @@ async function savePassword() {
 </script>
 
 <template>
-  <form class="account-panel" @submit.prevent="savePassword">
-    <h2>{{ $t('Change password') }}</h2>
-    <div class="account-fields">
-      <BaseInput
-        v-model="password.current"
-        variant="blockhaven"
-        type="password"
-        autocomplete="current-password"
-        :label="$t('Current Password')"
-        required
-      />
-      <BaseInput
-        v-model="password.next"
-        variant="blockhaven"
-        type="password"
-        autocomplete="new-password"
-        minlength="5"
-        :label="$t('New Password')"
-        required
-      />
-      <BaseInput
-        v-model="password.repeat"
-        variant="blockhaven"
-        type="password"
-        autocomplete="new-password"
-        minlength="5"
-        :label="$t('Confirm New Password')"
-        required
-      />
+  <form class="account-form" @submit.prevent="savePassword">
+    <div class="account-panel">
+      <h2>{{ $t('Change password') }}</h2>
+      <div class="account-fields">
+        <BaseInput
+          v-model="password.current"
+          variant="blockhaven"
+          type="password"
+          autocomplete="current-password"
+          :label="$t('Current Password')"
+          required
+        />
+        <BaseInput
+          v-model="password.next"
+          variant="blockhaven"
+          type="password"
+          autocomplete="new-password"
+          minlength="5"
+          :label="$t('New Password')"
+          required
+        />
+        <BaseInput
+          v-model="password.repeat"
+          variant="blockhaven"
+          type="password"
+          autocomplete="new-password"
+          minlength="5"
+          :label="$t('Confirm New Password')"
+          required
+        />
+      </div>
+      <p v-if="error" class="mt-2 text-sm text-error" role="alert">
+        {{ error }}
+      </p>
     </div>
-    <p v-if="error" class="mt-2 text-sm text-error" role="alert">{{ error }}</p>
     <BaseButton
       type="submit"
-      variant="blockhaven"
-      class="mt-4"
+      variant="blockhaven-accent"
+      class="account-form-submit"
       :disabled="pending"
     >
       {{ $t('Change') }}
